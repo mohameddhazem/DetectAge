@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>detectage — test</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="verify.css" />
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #08090c;
+      color: #e8eaed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      text-align: center;
+      max-width: 400px;
+      padding: 40px 24px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 13px;
+      color: #5a6070;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    button {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 13px 36px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #e8eaed;
+      color: #08090c;
+      transition: all 0.25s;
+      letter-spacing: 0.02em;
+    }
+
+    button:hover {
+      background: #fff;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+
+    #result {
+      margin-top: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #5a6070;
+      line-height: 1.8;
+      text-align: left;
+      background: #0d0f14;
+      border: 1px solid #1a1e28;
+      border-radius: 8px;
+      padding: 16px;
+      display: none;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="shell">
+    <h1>detectage</h1>
+    <p>Standalone test page. Click below to trigger the verification overlay and test the ONNX model.</p>
+    <button id="testBtn">Run Verification</button>
+    <div id="result"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.0/dist/ort.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+  <script src="verify.js"></script>
+
+  <script>
+    document.getElementById('testBtn').addEventListener('click', () => {
+      DetectAge.verify({ basePath: './' }).then(result => {
+        const el = document.getElementById('result');
+        el.style.display = 'block';
+        el.textContent = JSON.stringify(result, null, 2);
+      });
+    });
+  </script>
+
+</body>
+</html>

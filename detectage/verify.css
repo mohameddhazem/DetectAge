@@ -1,0 +1,265 @@
+/* ─────────────────────────────────────────────────────────
+   DetectAge — verify.css
+   Overlay styles for the age verification modal
+   ───────────────────────────────────────────────────────── */
+
+#da-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  animation: da-fadeIn 0.25s ease;
+}
+
+@keyframes da-fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#da-modal {
+  background: #0d0f14;
+  border: 1px solid #1a1e28;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 460px;
+  padding: 28px;
+  position: relative;
+  animation: da-slideUp 0.3s ease;
+}
+
+@keyframes da-slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ─────────────────────────────── */
+#da-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+#da-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#da-shield { color: #e8eaed; }
+
+#da-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e8eaed;
+  letter-spacing: 0.02em;
+}
+
+#da-sub {
+  font-size: 11px;
+  color: #5a6070;
+  letter-spacing: 0.03em;
+  margin-top: 1px;
+}
+
+#da-close {
+  background: none;
+  border: none;
+  color: #5a6070;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+#da-close:hover { color: #e8eaed; }
+
+/* ── Viewport ───────────────────────────── */
+#da-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #08090c;
+  border: 1px solid #1a1e28;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+#da-video, #da-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#da-canvas { z-index: 1; }
+
+#da-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #3a3f4c;
+  letter-spacing: 0.06em;
+  z-index: 0;
+}
+
+/* Scan line */
+#da-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 160, 0.4), transparent);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#da-scanline.da-scanning {
+  opacity: 1;
+  animation: da-scan 2s ease-in-out infinite;
+}
+
+@keyframes da-scan {
+  0%   { top: 0; }
+  50%  { top: calc(100% - 2px); }
+  100% { top: 0; }
+}
+
+/* ── Status bar ─────────────────────────── */
+#da-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#da-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5a6070;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+#da-status {
+  font-size: 12px;
+  color: #5a6070;
+  letter-spacing: 0.03em;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+}
+
+/* ── Progress ───────────────────────────── */
+#da-progress-wrap {
+  width: 100%;
+  height: 3px;
+  background: #1a1e28;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+#da-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #ffb84d;
+  border-radius: 2px;
+  transition: width 0.3s ease, background 0.5s ease;
+}
+
+/* ── Result ──────────────────────────────── */
+#da-result {
+  text-align: center;
+  padding: 20px 0 8px;
+  transition: opacity 0.3s;
+}
+
+#da-result.da-hidden {
+  display: none;
+}
+
+#da-result-icon {
+  margin-bottom: 10px;
+}
+
+#da-result-text {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 6px;
+}
+
+#da-result-detail {
+  font-size: 12px;
+  color: #5a6070;
+  letter-spacing: 0.03em;
+}
+
+/* ── Buttons ─────────────────────────────── */
+#da-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.da-btn {
+  flex: 1;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.da-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.da-btn-primary {
+  background: #e8eaed;
+  color: #08090c;
+}
+
+.da-btn-primary:not(:disabled):hover {
+  background: #fff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.da-btn-ghost {
+  background: transparent;
+  color: #5a6070;
+  border: 1px solid #1a1e28;
+}
+
+.da-btn-ghost:hover {
+  border-color: #5a6070;
+  color: #e8eaed;
+}
+
+/* ── Footer ──────────────────────────────── */
+#da-footer {
+  margin-top: 16px;
+  font-size: 10px;
+  color: #3a3f4c;
+  text-align: center;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
